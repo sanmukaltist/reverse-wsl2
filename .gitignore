@@ -1,0 +1,9 @@
+/target
+/winvm
+*.qcow2
+*.iso
+*.aria2
+OVMF_CODE.fd
+OVMF_VARS.fd
+*.pid
+*.mon

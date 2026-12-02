@@ -1,0 +1,5 @@
+# winvm —— 允许用户态 QEMU 直通 USB 设备(否则 usb-host 无权限)
+# 方式一: 全部 USB 放开(简单)
+SUBSYSTEM=="usb", MODE="0666"
+# 方式二(更严): 只放特定设备, 去掉上一行并用下面这种
+# SUBSYSTEM=="usb", ATTR{idVendor}=="2f4c", ATTR{idProduct}=="1020", MODE="0666"
