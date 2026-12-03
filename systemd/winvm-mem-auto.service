@@ -1,0 +1,6 @@
+[Unit]
+Description=winvm memory auto-tune (virtio-balloon)
+
+[Service]
+Type=oneshot
+ExecStart=/home/sanmuk/winvm/winvm mem auto

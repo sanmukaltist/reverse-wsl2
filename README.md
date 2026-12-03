@@ -59,3 +59,12 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 - USB 直通不识别：确认装了 `usb.rules` + `udevadm trigger`，然后 `winvm down && winvm up`。
 - RDP 连不上：`winvm status` 确认 running，端口 3389 没被占。
 - 卡安装：VNC 里看 autounattend 是否被识别（`-boot order=c,once=d` 首次从光盘启动）。
+
+## 动态内存 (virtio-balloon)
+`RAM` 是上限；装好 balloon 驱动后内存按需伸缩：
+```bash
+winvm mem 2048   # guest 可用内存压到 2G(balloon 回收给宿主)
+winvm mem auto   # 按宿主内存压力自动调(空闲自动缩)
+```
+自动模式由 `winvm-mem-auto.timer` 每分钟触发（已 enable）。宿主可用<4G→缩到2G，>16G→给回上限。
+启用前需在 Windows 装 balloon 驱动（virtio-win.iso 的 `Balloon\w10\amd64`，见 docs/dynamic-memory.md）。
