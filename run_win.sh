@@ -24,19 +24,16 @@ exec /usr/bin/qemu-system-x86_64 \
   -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
   -drive if=pflash,format=raw,file="$OVMF_VARS" \
   -device ahci,id=sata \
-  -drive file="$DISK",format=qcow2,if=none,id=disk0 \
+  -drive file="$DISK",format=raw,if=none,id=disk0 \
   -device ide-hd,drive=disk0,bus=sata.0 \
-  -drive file="$ISO",media=cdrom,readonly=on \
-  -drive file="$AUTOUNATTEND",media=cdrom,readonly=on \
+  -device qemu-xhci,id=xhci \
   "${VIRTIO_CD[@]}" \
-  -boot order=c,once=d \
   -netdev user,id=n0,hostfwd=tcp:0.0.0.0:${RDP_PORT}-:3389 \
   -device e1000e,netdev=n0 \
   -vga std \
   -display vnc=127.0.0.1:${VNC_PORT} \
   -monitor unix:"$MONITOR",server,nowait \
   -device virtio-balloon-pci,id=balloon0 \
-  -device qemu-xhci \
   -device usb-tablet \
   "${USB_ARGS[@]}" \
   -rtc base=localtime,clock=host \

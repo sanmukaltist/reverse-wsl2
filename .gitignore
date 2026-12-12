@@ -1,9 +1,9 @@
-/target
-/winvm
-*.qcow2
+installer.raw
+installer.qcow2
+disk.raw
+disk.qcow2
 *.iso
-*.aria2
 OVMF_CODE.fd
 OVMF_VARS.fd
-*.pid
-*.mon
+win11.pid
+win11.mon
