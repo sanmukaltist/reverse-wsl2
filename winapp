@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# winapp —— 反向WSL 无缝应用集成: Windows 程序在 Linux 桌面上无缝运行
+set -euo pipefail
+ROOT=/home/sanmu/winvm
+[ -f "$ROOT/config.sh" ] && source "$ROOT/config.sh"
+USER=admin
+PASS=200978
+HOST=127.0.0.1:3389
+SHARE="$ROOT/shared"
+
+ensure_up() {
+  "$ROOT/winvm" up >/dev/null 2>&1 || true
+  sleep 2
+}
+
+desktop() {
+  ensure_up
+  echo "无缝进入 Windows 桌面 (Ctrl+Alt+Enter 切换全屏)"
+  exec xfreerdp3 /v:"$HOST" /u:"$USER" /p:"$PASS" /cert:ignore /sec:nla +clipboard +fonts +f
+}
+
+install() {
+  local src="$1"
+  if [ ! -f "$src" ]; then echo "找不到文件: $src" >&2; exit 1; fi
+  mkdir -p "$SHARE"
+  cp "$src" "$SHARE/$(basename "$src")"
+  ensure_up
+  echo "已复制到共享盘: $(basename "$src")"
+  echo "正在进入 Windows, 去『此电脑』里的 Shared 网络位置双击它安装即可"
+  exec xfreerdp3 /v:"$HOST" /u:"$USER" /p:"$PASS" /cert:ignore /sec:nla +clipboard +fonts +f /drive:Shared,"$SHARE"
+}
+
+shortcut() {
+  local name="$1"
+  local dir
+  dir=$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/桌面")
+  mkdir -p "$dir"
+  cat > "$dir/$name.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=$name
+Comment=Windows 应用(反向WSL 无缝运行)
+Exec=$ROOT/winapp desktop
+Icon=windows
+Terminal=false
+Categories=System;Emulator;
+EOF
+  chmod +x "$dir/$name.desktop"
+  echo "已生成桌面快捷方式: $dir/$name.desktop"
+}
+
+case "$1" in
+  desktop)  desktop ;;
+  install)  install "$2" ;;
+  run)      desktop ;;
+  shortcut) shortcut "$2" ;;
+  *)
+    echo "winapp —— Windows 应用无缝运行"
+    echo "  winapp desktop             无缝全屏进入 Windows"
+    echo "  winapp install <exe|msi>   把安装包放进 Windows 安装"
+    echo "  winapp shortcut <名字>     生成 Linux 桌面快捷方式"
+    echo "注: 单窗口漂浮(RemoteApp)需 Windows Server/企业版 RDSH; 专业版用全屏无缝代替"
+    exit 1 ;;
+esac

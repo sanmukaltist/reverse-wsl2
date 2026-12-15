@@ -7,3 +7,10 @@ OVMF_CODE.fd
 OVMF_VARS.fd
 win11.pid
 win11.mon
+installer.img
+installer_root/
+sources/
+*.swm
+*.wim
+winvm
+shared/

@@ -1,0 +1,27 @@
+# winapp —— 反向WSL 无缝应用集成
+
+让 Windows 程序"像 Linux 原生应用一样"在 Linux 桌面上运行。
+
+## 命令
+- winapp desktop             全屏无缝进入 Windows 桌面 (Ctrl+Alt+Enter 切换)
+- winapp install 文件.exe    把安装包放进 Windows 共享盘并进入安装
+- winapp shortcut 名字       生成 Linux 桌面快捷方式
+
+## 原理
+- 用 freeRDP3 的 /drive: 磁盘重定向, 把 ~/winvm/shared 暴露为 Windows 里的网络位置
+- 安装包/文件都走这个共享盘, 应用实际运行在 Windows 虚拟机里
+- 显示与输入通过 RDP 无缝回传 Linux
+
+## 限制(重要)
+真正的"单个窗口漂浮"= RemoteApp, 需要 Windows Server/企业版的 RDS 会话主机。
+Windows 11 专业版不支持 RemoteApp, 因此用"全屏无缝 RDP"代替(体验接近但非逐窗口)。
+若日后升级到 Server/企业版, 可改用 freeRDP 的 /app: program:cmd: 实现真逐窗口。
+
+## 桌面快捷方式模板
+把下面保存为 名字.desktop 放桌面(或 ~/.local/share/applications/):
+[Desktop Entry]
+Type=Application
+Name=记事本
+Exec=/home/sanmu/winvm/winapp desktop
+Icon=windows
+Terminal=false

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Windows 安装程序 (winapp)
+Comment=用反向WSL 的 Windows 安装此程序
+Exec=/home/sanmu/winvm/winapp install %f
+MimeType=application/x-ms-dos-executable;application/x-msi;application/x-msdownload;
+Icon=windows
+Terminal=false
+Categories=System;Emulator;
