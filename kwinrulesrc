@@ -1,0 +1,19 @@
+[General]
+count=2
+rules=1,2
+
+[1]
+Description=Windows 虚拟机 (RDP)
+wmclass=xfreerdp
+wmclassmatch=2
+desktop=2
+desktoprule=2
+types=1
+
+[2]
+Description=Windows 虚拟机 (VNC)
+wmclass=virt-viewer
+wmclassmatch=2
+desktop=2
+desktoprule=2
+types=1

@@ -25,3 +25,12 @@ Name=记事本
 Exec=/home/sanmu/winvm/winapp desktop
 Icon=windows
 Terminal=false
+
+## 固定虚拟桌面(切工作区 = 切系统)
+- KDE 已配 2 个虚拟桌面: Linux(1) + Windows(2), Ctrl+F1/F2 切换
+- KWin 窗口规则(kwinrulesrc)把 xfreerdp/virt-viewer 窗口钉到桌面2
+- 若规则没抓到, 到 系统设置→窗口管理→窗口规则 改匹配
+
+## 文件快传
+- winapp push 文件  -> 复制到 ~/winvm/shared (Windows 里的 Shared 网络位置)
+- winapp open 文件  -> 快传 + 进去打开/安装

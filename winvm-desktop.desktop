@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Windows 桌面
+Comment=进入 Windows(虚拟桌面2)
+Exec=/home/sanmu/winvm/winapp desktop
+Icon=windows
+Terminal=false
+Categories=System;Emulator;

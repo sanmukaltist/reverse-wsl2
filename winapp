@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# winapp —— 反向WSL 无缝应用集成: Windows 程序在 Linux 桌面上无缝运行
+# winapp —— 反向WSL 无缝应用集成
 set -euo pipefail
 ROOT=/home/sanmu/winvm
 [ -f "$ROOT/config.sh" ] && source "$ROOT/config.sh"
@@ -7,27 +7,30 @@ USER=admin
 PASS=200978
 HOST=127.0.0.1:3389
 SHARE="$ROOT/shared"
+RDP="xfreerdp3 /v:$HOST /u:$USER /p:$PASS /cert:ignore /sec:nla +clipboard +fonts"
 
-ensure_up() {
-  "$ROOT/winvm" up >/dev/null 2>&1 || true
-  sleep 2
-}
+up() { "$ROOT/winvm" up >/dev/null 2>&1 || true; sleep 2; }
 
 desktop() {
-  ensure_up
+  up
   echo "无缝进入 Windows 桌面 (Ctrl+Alt+Enter 切换全屏)"
-  exec xfreerdp3 /v:"$HOST" /u:"$USER" /p:"$PASS" /cert:ignore /sec:nla +clipboard +fonts +f
+  exec $RDP +f
 }
 
-install() {
-  local src="$1"
-  if [ ! -f "$src" ]; then echo "找不到文件: $src" >&2; exit 1; fi
+send() {
+  local f="$1"
+  if [ ! -f "$f" ]; then echo "找不到文件: $f" >&2; exit 1; fi
   mkdir -p "$SHARE"
-  cp "$src" "$SHARE/$(basename "$src")"
-  ensure_up
-  echo "已复制到共享盘: $(basename "$src")"
-  echo "正在进入 Windows, 去『此电脑』里的 Shared 网络位置双击它安装即可"
-  exec xfreerdp3 /v:"$HOST" /u:"$USER" /p:"$PASS" /cert:ignore /sec:nla +clipboard +fonts +f /drive:Shared,"$SHARE"
+  cp "$f" "$SHARE/$(basename "$f")"
+  echo "已放入共享盘: $SHARE/$(basename "$f")"
+}
+
+open() {
+  local f="$1"
+  send "$f"
+  up
+  echo "进入 Windows, 去『此电脑』里的 Shared 网络位置双击打开"
+  exec $RDP +f /drive:Shared,"$SHARE"
 }
 
 shortcut() {
@@ -50,15 +53,15 @@ EOF
 }
 
 case "$1" in
-  desktop)  desktop ;;
-  install)  install "$2" ;;
-  run)      desktop ;;
-  shortcut) shortcut "$2" ;;
+  desktop)      desktop ;;
+  send|push)    send "$2" ;;
+  install|open) open "$2" ;;
+  shortcut)     shortcut "$2" ;;
   *)
     echo "winapp —— Windows 应用无缝运行"
-    echo "  winapp desktop             无缝全屏进入 Windows"
-    echo "  winapp install <exe|msi>   把安装包放进 Windows 安装"
+    echo "  winapp desktop            无缝进入 Windows (自动落在 Windows 虚拟桌面)"
+    echo "  winapp push <文件>         把文件快传到 Windows 共享盘"
+    echo "  winapp open <文件>         把文件放进 Windows 并进去打开/安装"
     echo "  winapp shortcut <名字>     生成 Linux 桌面快捷方式"
-    echo "注: 单窗口漂浮(RemoteApp)需 Windows Server/企业版 RDSH; 专业版用全屏无缝代替"
     exit 1 ;;
 esac
