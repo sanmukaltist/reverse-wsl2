@@ -1,0 +1,8 @@
+select disk 1
+online disk
+attributes disk clear readonly
+convert gpt
+create partition primary
+format fs=ntfs quick label=Games
+assign letter=D
+exit

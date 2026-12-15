@@ -27,8 +27,6 @@ exec /usr/bin/qemu-system-x86_64 \
   -drive file="$DISK",format=raw,if=none,id=disk0 \
   -device ide-hd,drive=disk0,bus=sata.0   -drive file="$GAMES_DISK",format=qcow2,if=none,id=disk2   -device ide-hd,drive=disk2,bus=sata.1 \
   -device qemu-xhci,id=xhci \
-  -drive file="$INSTALLER",format=raw,if=none,id=disk1 \
-  -device usb-storage,drive=disk1,bus=xhci.0,removable=on \
   "${VIRTIO_CD[@]}" \
   -netdev user,id=n0,hostfwd=tcp:0.0.0.0:${RDP_PORT}-:3389 \
   -device e1000e,netdev=n0 \
