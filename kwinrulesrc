@@ -8,6 +8,12 @@ wmclass=xfreerdp
 wmclassmatch=2
 desktop=2
 desktoprule=2
+maximizevert=true
+maximizevertrule=2
+maximizehoriz=true
+maximizehorizrule=2
+noborder=true
+noborderrule=2
 types=1
 
 [2]
