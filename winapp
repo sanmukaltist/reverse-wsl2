@@ -11,7 +11,7 @@ RDP="xfreerdp3 /v:$HOST /u:$USER /p:$PASS /cert:ignore /sec:nla +clipboard +font
 
 up() { "$ROOT/winvm" up >/dev/null 2>&1 || true; sleep 2; }
 
-desktop() { up; echo "全屏 Windows — 鼠标推到屏幕左/右边缘自动切 Linux/Windows 桌面"; exec $RDP /drive:Shared,"$SHARE"; }
+desktop() { up; echo "全屏 Windows — 鼠标推到屏幕左/右边缘自动切 Linux/Windows 桌面"; exec $RDP +f -grab-keyboard /drive:Shared,"$SHARE"; }
 
 app() {
   local exe="$1"
@@ -36,7 +36,7 @@ send() {
   echo "已放入共享盘: $SHARE/$(basename "$f")"
 }
 
-open() { local f="$1"; send "$f"; up; echo "进入 Windows 打开"; exec $RDP /drive:Shared,"$SHARE"; }
+open() { local f="$1"; send "$f"; up; echo "进入 Windows 打开"; exec $RDP +f -grab-keyboard /drive:Shared,"$SHARE"; }
 
 shortcut() {
   local name="$1"; local dir
