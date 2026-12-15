@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=用 Windows 打开
+Comment=交给反向WSL的 Windows 打开
+Exec=/home/sanmu/winvm/winapp open %f
+MimeType=application/vnd.openxmlformats-officedocument.wordprocessingml.document;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;application/vnd.openxmlformats-officedocument.presentationml.presentation;application/pdf;text/plain;application/zip;application/x-rar;image/jpeg;image/png;application/x-ms-dos-executable;
+Icon=windows
+Terminal=false
+NoDisplay=true

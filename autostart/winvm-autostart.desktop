@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Windows 虚拟机后台启动
+Comment=登录后自动启动反向WSL的 Windows(按需,秒开)
+Exec=/home/sanmu/winvm/winvm up
+Icon=windows
+Terminal=false

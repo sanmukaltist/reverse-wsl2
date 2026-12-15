@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# winvm-mount —— 把 Windows 虚拟磁盘只读挂到 /mnt/windows (VM 必须停止)
+set -uo pipefail
+ROOT=/home/sanmu/winvm
+DISK="$ROOT/disk.raw"
+MNT=/mnt/windows
+action="$1"
+[ -z "$action" ] && action=mount
+if [ "$action" = umount ] || [ "$action" = u ]; then
+  sudo umount "$MNT" 2>/dev/null || true
+  echo "已卸载 $MNT"
+  exit 0
+fi
+if [ -f "$ROOT/win11.pid" ] && kill -0 "$(cat "$ROOT/win11.pid")" 2>/dev/null; then
+  echo "虚拟机正在运行, 直接挂载会损坏磁盘! 先 winvm suspend / down" >&2
+  exit 2
+fi
+PART=$(sgdisk -p "$DISK" 2>/dev/null | awk '/Microsoft basic data/ {print $1; exit}')
+[ -z "$PART" ] && PART=3
+FIRST=$(sgdisk -i "$PART" "$DISK" 2>/dev/null | awk '/First sector/ {print $3}')
+if [ -z "$FIRST" ] || [ "$FIRST" = 0 ]; then echo "找不到 Windows 分区" >&2; exit 3; fi
+OFF=$((FIRST * 512))
+sudo mkdir -p "$MNT"
+sudo ntfs-3g -o ro,offset="$OFF",windows_names "$DISK" "$MNT"
+echo "已只读挂载到 $MNT (里面的 Windows 文件)"
+ls "$MNT" 2>/dev/null | head

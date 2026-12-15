@@ -34,3 +34,9 @@ Terminal=false
 ## 文件快传
 - winapp push 文件  -> 复制到 ~/winvm/shared (Windows 里的 Shared 网络位置)
 - winapp open 文件  -> 快传 + 进去打开/安装
+
+## 其它实用功能
+- 开机自启: ~/.config/autostart/winvm-autostart.desktop (登录后 winvm up)
+- 右键"用 Windows 打开": .docx/.xlsx/.pdf 等 -> 打开方式里选, 交给 Windows
+- 挂载磁盘: winvm-mount (只读, 需 VM 停止) / winvm-mount umount
+- 通知转发: RDP 加 +toast, Windows 通知弹到 Linux
