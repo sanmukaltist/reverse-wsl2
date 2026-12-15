@@ -24,8 +24,8 @@ exec /usr/bin/qemu-system-x86_64 \
   -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
   -drive if=pflash,format=raw,file="$OVMF_VARS" \
   -device ahci,id=sata \
-  -drive file="$DISK",format=raw,if=none,id=disk0 \
-  -device ide-hd,drive=disk0,bus=sata.0   -drive file="$GAMES_DISK",format=qcow2,if=none,id=disk2   -device ide-hd,drive=disk2,bus=sata.1 \
+  -drive file="$DISK",format=qcow2,if=none,id=disk0 \
+  -device ide-hd,drive=disk0,bus=sata.0 \
   -device qemu-xhci,id=xhci \
   "${VIRTIO_CD[@]}" \
   -netdev user,id=n0,hostfwd=tcp:0.0.0.0:${RDP_PORT}-:3389 \
