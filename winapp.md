@@ -55,3 +55,9 @@ Terminal=false
 - 按一下键盘 Win(Super/微软徽标)键 -> KDE 弹总览 -> 点 Linux 桌面
 - 或直接 Alt+Tab 切窗口
 - winapp desktop 已改为窗口化(带标题栏, 可点 X 关)
+
+## 彻底融合: 边缘切换 + 共用任务栏
+- 屏幕左边缘 -> 切到上一个桌面(Linux); 右边缘 -> 下一个桌面(Windows)
+- 全屏 Windows 也在合成器控制下, 鼠标推边缘即可切回, 不会卡死
+- 共用任务栏: 用 RemoteApp 单窗口(winapp app), 每个 Windows 应用=任务栏一个窗口, 和 Linux 混排
+- 调整边缘动作: 系统设置 → 工作区行为 → 屏幕边缘
