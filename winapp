@@ -11,57 +11,63 @@ RDP="xfreerdp3 /v:$HOST /u:$USER /p:$PASS /cert:ignore /sec:nla +clipboard +font
 
 up() { "$ROOT/winvm" up >/dev/null 2>&1 || true; sleep 2; }
 
-desktop() {
+desktop() { up; echo "无缝全屏桌面 (Ctrl+Alt+Enter 切换)"; exec $RDP +f; }
+
+app() {
+  local exe="$1"
+  [ -z "$exe" ] && { echo "用法: winapp app <Windows完整路径>" >&2; exit 1; }
   up
-  echo "无缝进入 Windows 桌面 (Ctrl+Alt+Enter 切换全屏)"
-  exec $RDP +f
+  echo "RemoteApp 单窗口启动: $exe"
+  exec xfreerdp3 /v:$HOST /u:$USER /p:$PASS /cert:ignore /sec:nla +clipboard /app:"program:$exe"
+}
+
+enable_remoteapp() {
+  mkdir -p "$SHARE"
+  cp "$ROOT/allowlist.reg" "$SHARE/allowlist.reg" 2>/dev/null
+  up
+  echo "已把允许列表开关放进共享盘"
+  echo "去 Windows: 资源管理器 -> 此电脑(网络位置 Shared) -> 双击 allowlist.reg -> 合并 -> 是"
+  echo "之后就能用: winapp app C:\Windows\System32\notepad.exe"
 }
 
 send() {
-  local f="$1"
-  if [ ! -f "$f" ]; then echo "找不到文件: $f" >&2; exit 1; fi
-  mkdir -p "$SHARE"
-  cp "$f" "$SHARE/$(basename "$f")"
+  local f="$1"; [ -f "$f" ] || { echo "找不到: $f" >&2; exit 1; }
+  mkdir -p "$SHARE"; cp "$f" "$SHARE/$(basename "$f")"
   echo "已放入共享盘: $SHARE/$(basename "$f")"
 }
 
-open() {
-  local f="$1"
-  send "$f"
-  up
-  echo "进入 Windows, 去『此电脑』里的 Shared 网络位置双击打开"
-  exec $RDP +f /drive:Shared,"$SHARE"
-}
+open() { local f="$1"; send "$f"; up; echo "进入 Windows 打开"; exec $RDP +f /drive:Shared,"$SHARE"; }
 
 shortcut() {
-  local name="$1"
-  local dir
+  local name="$1"; local dir
   dir=$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/桌面")
   mkdir -p "$dir"
   cat > "$dir/$name.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=$name
-Comment=Windows 应用(反向WSL 无缝运行)
+Comment=Windows 应用(反向WSL 无缝)
 Exec=$ROOT/winapp desktop
 Icon=windows
 Terminal=false
 Categories=System;Emulator;
 EOF
   chmod +x "$dir/$name.desktop"
-  echo "已生成桌面快捷方式: $dir/$name.desktop"
+  echo "已生成: $dir/$name.desktop"
 }
 
 case "$1" in
-  desktop)      desktop ;;
-  send|push)    send "$2" ;;
-  install|open) open "$2" ;;
-  shortcut)     shortcut "$2" ;;
+  desktop)          desktop ;;
+  app)              app "$2" ;;
+  enable-remoteapp) enable_remoteapp ;;
+  send|push)        send "$2" ;;
+  install|open)     open "$2" ;;
+  shortcut)         shortcut "$2" ;;
   *)
     echo "winapp —— Windows 应用无缝运行"
-    echo "  winapp desktop            无缝进入 Windows (自动落在 Windows 虚拟桌面)"
-    echo "  winapp push <文件>         把文件快传到 Windows 共享盘"
-    echo "  winapp open <文件>         把文件放进 Windows 并进去打开/安装"
-    echo "  winapp shortcut <名字>     生成 Linux 桌面快捷方式"
+    echo "  winapp desktop            无缝全屏桌面"
+    echo "  winapp enable-remoteapp   取消 RemoteApp 允许列表(一次性)"
+    echo "  winapp app <路径>         单窗口漂浮启动 (例: winapp app C:\\Windows\\System32\\notepad.exe)"
+    echo "  winapp push/open/install/shortcut"
     exit 1 ;;
 esac

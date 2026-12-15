@@ -40,3 +40,9 @@ Terminal=false
 - 右键"用 Windows 打开": .docx/.xlsx/.pdf 等 -> 打开方式里选, 交给 Windows
 - 挂载磁盘: winvm-mount (只读, 需 VM 停止) / winvm-mount umount
 - 通知转发: RDP 加 +toast, Windows 通知弹到 Linux
+
+## 真·单窗口漂浮 (RemoteApp) —— 实测专业版可用!
+- 实测: Win11 专业版其实支持 RAIL, 只是被 TSAppAllowList 挡住, 报 RAIL_EXEC_E_NOT_IN_ALLOWLIST
+- 取消限制: 在 Windows 里合并 shared/allowlist.reg (双击->合并->是), 或 winapp enable-remoteapp
+- 之后: winapp app "C:\Windows\System32\notepad.exe" 即单窗口漂浮
+- 每个程序一个窗口, 像原生 Linux 应用一样
