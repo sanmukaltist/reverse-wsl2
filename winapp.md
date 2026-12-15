@@ -46,3 +46,7 @@ Terminal=false
 - 取消限制: 在 Windows 里合并 shared/allowlist.reg (双击->合并->是), 或 winapp enable-remoteapp
 - 之后: winapp app "C:\Windows\System32\notepad.exe" 即单窗口漂浮
 - 每个程序一个窗口, 像原生 Linux 应用一样
+
+## 全屏↔Linux 切换
+- 全屏里按 Ctrl+Alt+Enter 退出全屏, 再 Ctrl+F1 切回 Linux 桌面, Ctrl+F2 回 Windows
+- 常用应用单窗口图标见 apps/ 目录(记事本/计算器/文件资源管理器)

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=文件资源管理器 (Windows)
+Comment=RemoteApp 单窗口
+Exec=/home/sanmu/winvm/winapp app "C:\Windows\explorer.exe"
+Icon=system-file-manager
+Terminal=false
+Categories=System;Emulator;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=记事本 (Windows)
+Comment=RemoteApp 单窗口
+Exec=/home/sanmu/winvm/winapp app "C:\Windows\System32\notepad.exe"
+Icon=accessories-text-editor
+Terminal=false
+Categories=System;Emulator;

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=计算器 (Windows)
+Comment=RemoteApp 单窗口
+Exec=/home/sanmu/winvm/winapp app "C:\Windows\System32\calc.exe"
+Icon=accessories-calculator
+Terminal=false
+Categories=System;Emulator;

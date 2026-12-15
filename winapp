@@ -11,7 +11,7 @@ RDP="xfreerdp3 /v:$HOST /u:$USER /p:$PASS /cert:ignore /sec:nla +clipboard +font
 
 up() { "$ROOT/winvm" up >/dev/null 2>&1 || true; sleep 2; }
 
-desktop() { up; echo "无缝全屏桌面 (Ctrl+Alt+Enter 切换)"; exec $RDP +f; }
+desktop() { up; echo "无缝进入 Windows — Ctrl+Alt+Enter 退出全屏, 再 Ctrl+F1 回 Linux (Ctrl+F2 回 Windows)"; exec $RDP +f; }
 
 app() {
   local exe="$1"
