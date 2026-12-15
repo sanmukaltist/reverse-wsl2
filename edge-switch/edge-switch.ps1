@@ -1,7 +1,7 @@
 # edge-switch.ps1 — 鼠标到屏幕边缘 -> 写标记让 Linux 切桌面 (配置: edge-switch.ini)
 param([string]$cfgFile = '\\tsclient\Shared\edge-switch.ini')
 $edge = 'left'; $threshold = 15; $cooldown = 2
-$flag = '\\tsclient\Shared\goto-linux.flag'
+$flag = '\\tsclient\Shared\escape.flag'
 if (Test-Path $cfgFile) {
   foreach ($ln in Get-Content $cfgFile) {
     if ($ln -like 'edge=*')      { $edge = $ln.Substring(5) }
