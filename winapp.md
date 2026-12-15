@@ -50,3 +50,8 @@ Terminal=false
 ## 全屏↔Linux 切换
 - 全屏里按 Ctrl+Alt+Enter 退出全屏, 再 Ctrl+F1 切回 Linux 桌面, Ctrl+F2 回 Windows
 - 常用应用单窗口图标见 apps/ 目录(记事本/计算器/文件资源管理器)
+
+## 退出 Windows / 回 Linux (万能按法)
+- 按一下键盘 Win(Super/微软徽标)键 -> KDE 弹总览 -> 点 Linux 桌面
+- 或直接 Alt+Tab 切窗口
+- winapp desktop 已改为窗口化(带标题栏, 可点 X 关)
