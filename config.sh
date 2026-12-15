@@ -15,3 +15,4 @@ MONITOR=/home/sanmu/winvm/win11.mon
 VIRTIO_WIN_ISO=/home/sanmu/winvm/virtio-win.iso
 # USB 直通 (VID:PID): 七彩虹RGB; 天文相机/赤道仪用 lsusb 查后加
 USB_DEVICES=()
+GAMES_DISK=/home/sanmu/winvm/games.qcow2
