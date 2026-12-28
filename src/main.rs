@@ -6,9 +6,9 @@ use std::path::Path;
 use std::process::{Command, Stdio};
 use std::time::Duration;
 
-const DIR: &str = "/home/sanmuk/winvm";
-const PIDFILE: &str = "/home/sanmuk/winvm/win11.pid";
-const MONITOR: &str = "/home/sanmuk/winvm/win11.mon"; // 与 config.sh 一致
+const DIR: &str = "/home/sanmu/winvm";
+const PIDFILE: &str = "/home/sanmu/winvm/win11.pid";
+const MONITOR: &str = "/home/sanmu/winvm/win11.mon"; // 与 config.sh 一致
 const VNC_PORT: u16 = 5901;
 const RDP_PORT: u16 = 3389;
 

@@ -61,3 +61,10 @@ Terminal=false
 - 全屏 Windows 也在合成器控制下, 鼠标推边缘即可切回, 不会卡死
 - 共用任务栏: 用 RemoteApp 单窗口(winapp app), 每个 Windows 应用=任务栏一个窗口, 和 Linux 混排
 - 调整边缘动作: 系统设置 → 工作区行为 → 屏幕边缘
+
+## C盘 = 512G 动态薄供给 (已全自动, 无D盘)
+- 磁盘: disk.qcow2 (虚拟512G, 物理用多少占多少)
+- 分区手术已完成: C=510.7G, WinRE 已移到盘尾(GUID保留, BCD有效)
+- 以后再满: SUDO_PW=xxx GROW_GB=100 /home/sanmu/hybrid-desktop/hdm-grow
+  (全自动: 关机->扩容->搬WinRE->ntfsresize->重启, 无需进Windows)
+- disk.raw 保留为旧备份(12/15)
