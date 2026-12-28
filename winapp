@@ -7,7 +7,7 @@ USER=admin
 PASS=200978
 HOST=127.0.0.1:3389
 SHARE="$ROOT/shared"
-RDP="xfreerdp3 /v:$HOST /u:$USER /p:$PASS /cert:ignore /sec:nla +clipboard +fonts"
+RDP="xfreerdp3 /v:$HOST /u:$USER /p:$PASS /cert:ignore /sec:nla +clipboard +aero +auto-reconnect /network:auto +fonts"
 
 up() { "$ROOT/winvm" up >/dev/null 2>&1 || true; sleep 2; }
 
@@ -28,6 +28,12 @@ enable_remoteapp() {
   echo "已把允许列表开关放进共享盘"
   echo "去 Windows: 资源管理器 -> 此电脑(网络位置 Shared) -> 双击 allowlist.reg -> 合并 -> 是"
   echo "之后就能用: winapp app C:\Windows\System32\notepad.exe"
+}
+
+shot() {
+  local out="$SHARE/screen-$(date +%H%M%S).png"
+  grim "$out" 2>/dev/null || spectacle -b -n -o "$out" 2>/dev/null
+  [ -f "$out" ] && echo "已截屏 -> 共享盘: $(basename "$out")" || echo "截屏失败"
 }
 
 send() {
@@ -63,6 +69,7 @@ case "$1" in
   send|push)        send "$2" ;;
   install|open)     open "$2" ;;
   shortcut)         shortcut "$2" ;;
+  shot)             shot ;;
   *)
     echo "winapp —— Windows 应用无缝运行"
     echo "  winapp desktop            无缝全屏桌面"
